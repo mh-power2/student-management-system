@@ -4,21 +4,27 @@ using StudentManagement.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Database connection
 builder.Services.AddDbContext<StudentManagementContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 
-// Register controllers
 builder.Services.AddControllers();
-
-// OpenAPI documentation
 builder.Services.AddOpenApi();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
-// OpenAPI
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -26,7 +32,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// Map all controller endpoints
+app.UseCors("Frontend");
+
 app.MapControllers();
 
 app.Run();
