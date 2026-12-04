@@ -1,0 +1,30 @@
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# User-specific settings and secrets
+secrets.json
+appsettings.Development.json
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Node.js (for future React frontend)
+node_modules/
+frontend/dist/
+frontend/build/
+
+# IDE
+.idea/
+.vscode/
