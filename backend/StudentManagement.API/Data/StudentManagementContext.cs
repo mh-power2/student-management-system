@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.API.Models;
@@ -106,7 +106,7 @@ public partial class StudentManagementContext : DbContext
             entity.Property(e => e.EnrollmentId).HasColumnName("enrollment_id");
             entity.Property(e => e.CourseId).HasColumnName("course_id");
             entity.Property(e => e.EnrollmentDate)
-                .HasDefaultValueSql("CURRENT_DATE")
+                .HasDefaultValueSql("CONVERT(date, GETDATE())")
                 .HasColumnName("enrollment_date");
             entity.Property(e => e.StudentId).HasColumnName("student_id");
 

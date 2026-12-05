@@ -1,13 +1,14 @@
-
 using Microsoft.EntityFrameworkCore;
 using StudentManagement.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' was not found. Configure it using user-secrets or appsettings.");
+
 builder.Services.AddDbContext<StudentManagementContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    ));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -31,9 +32,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseCors("Frontend");
-
 app.MapControllers();
 
 app.Run();
